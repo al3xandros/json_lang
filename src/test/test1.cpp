@@ -1,0 +1,26 @@
+#include "../lib/JSONlang.h"
+
+JSON(string) = STRING("hello")
+JSON(number) = NUMBER(3)
+JSON(boolean) = TRUE
+JSON(null) = NULL
+JSON(array)= ARRAY[
+        NUMBER(2), NUMBER(3), STRING("EMI"), NULL, TRUE, FALSE,
+        ARRAY, ARRAY[NUMBER(123)], STRING("hello") + STRING(", world!"),
+        NUMBER(123) + NUMBER(321), TRUE && TRUE, FALSE || FALSE, NUMBER(321) == NUMBER(123),
+        NUMBER(321) != NUMBER(123), TRUE == FALSE
+]
+JSON(arr1) = ARRAY[NUMBER(123), NUMBER(321)]
+JSON(arr2) = ARRAY[NUMBER(123), NUMBER(123)]
+JSON(arr3) = arr1 + arr2
+
+PROGRAM_BEGIN   
+PRINT number
+PRINT array + array
+PRINT STRING("here"), SIZE_OF(array), NUMBER(123), NUMBER(123), NUMBER(123), NUMBER(123), NUMBER(123), NUMBER(123)
+PRINT SIZE_OF(arr3)
+PRINT TYPE_OF(number)
+PRINT TYPE_OF(string)
+PRINT TYPE_OF(array)
+PRINT (!TRUE) == FALSE
+PROGRAM_END
